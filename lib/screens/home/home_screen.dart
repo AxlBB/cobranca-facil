@@ -10,6 +10,9 @@ import '../../services/template_service.dart';
 import '../../services/whatsapp_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_multi_formatter/flutter_multi_formatter.dart';
+import '../../models/contact_history.dart';
+import '../../repositories/history_repository.dart';
+import '../history/history_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -28,6 +31,9 @@ class _HomeScreenState
   final _templateRepository =
       TemplateRepository();
 
+  final _historyRepository =
+    HistoryRepository();
+
   final _telefoneController =
       TextEditingController();
 
@@ -36,6 +42,8 @@ class _HomeScreenState
 
   final _empresaController =
       TextEditingController();
+
+      
 
   List<TemplateMessage> _templates = [];
 
@@ -117,6 +125,24 @@ class _HomeScreenState
           'Cobrança Fácil',
         ),
         actions: [
+
+          IconButton(
+            icon: const Icon(
+              Icons.history,
+            ),
+            tooltip: 'Histórico',
+            onPressed: () {
+
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      const HistoryScreen(),
+                ),
+              );
+
+            },
+          ),
 
           IconButton(
             icon: const Icon(
@@ -330,6 +356,21 @@ class _HomeScreenState
 
                       return;
                     }
+
+                    await _historyRepository.inserir(
+                      ContactHistory(
+                        telefone:
+                            _telefoneController.text,
+                        nome:
+                            _nomeController.text,
+                        empresa:
+                            _empresaController.text,
+                        templateNome:
+                            _templateSelecionado?.nome ?? '',
+                        criadoEm:
+                            DateTime.now(),
+                      ),
+                    );    
 
                     await WhatsAppService.abrirWhatsApp(
                       telefone:

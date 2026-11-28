@@ -1,0 +1,45 @@
+import '../database/database_helper.dart';
+import '../models/contact_history.dart';
+
+class HistoryRepository {
+
+  Future<int> inserir(
+    ContactHistory history,
+  ) async {
+
+    final db =
+        await DatabaseHelper.instance.database;
+
+    return await db.insert(
+      'historico',
+      history.toMap(),
+    );
+  }
+
+  Future<List<ContactHistory>> listar() async {
+
+    final db =
+        await DatabaseHelper.instance.database;
+
+    final result = await db.query(
+      'historico',
+      orderBy: 'criado_em DESC',
+    );
+
+    return result
+        .map(
+          (e) => ContactHistory.fromMap(e),
+        )
+        .toList();
+  }
+
+  Future<void> limpar() async {
+
+    final db =
+        await DatabaseHelper.instance.database;
+
+    await db.delete(
+      'historico',
+    );
+  }
+}
