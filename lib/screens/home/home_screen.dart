@@ -199,116 +199,190 @@ class _HomeScreenState
         ],
       ),
       body: SingleChildScrollView(
-        padding:
-            const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment:
-              CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            TextField(
-                controller: _telefoneController,
-                keyboardType: TextInputType.phone,
-                inputFormatters: [
-                  PhoneInputFormatter(
-                    defaultCountryCode: 'BR',
-                  ),
-                ],
-                decoration: const InputDecoration(
-                  labelText: 'Telefone',
-                  hintText: '(11) 99999-9999',
-                  border: OutlineInputBorder(),
-                ),
-              ),
+            Card(
+              elevation: 2,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment:
+                      CrossAxisAlignment.start,
+                  children: [
 
-            const SizedBox(height: 12),
+                    const Row(
+                      children: [
+                        Icon(Icons.person),
+                        SizedBox(width: 8),
+                        Text(
+                          'Dados do Contato',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight:
+                                FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
 
-            TextField(
-              controller:
-                  _nomeController,
-              onChanged: (_) =>
-                  gerarMensagem(),
-              decoration:
-                  const InputDecoration(
-                labelText: 'Nome',
-                hintText: 'Ex.: João Silva',
-                border:
-                    OutlineInputBorder(),
-              ),
-            ),
+                    const SizedBox(height: 16),
 
-            const SizedBox(height: 12),
-
-            TextField(
-              controller:
-                  _empresaController,
-              onChanged: (_) =>
-                  gerarMensagem(),
-              decoration:
-                  const InputDecoration(
-                labelText: 'Empresa',
-                hintText: 'Ex.: ABC LTDA',
-                border:
-                    OutlineInputBorder(),
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            DropdownButtonFormField<
-                TemplateMessage>(
-              value:
-                  _templateSelecionado,
-              decoration:
-                  const InputDecoration(
-                labelText: 'Template',
-                border:
-                    OutlineInputBorder(),
-              ),
-              items: _templates
-                  .map(
-                    (template) =>
-                        DropdownMenuItem(
-                      value: template,
-                      child: Text(
-                        template.nome,
+                    TextField(
+                      controller:
+                          _telefoneController,
+                      keyboardType:
+                          TextInputType.phone,
+                      inputFormatters: [
+                        PhoneInputFormatter(
+                          defaultCountryCode:
+                              'BR',
+                        ),
+                      ],
+                      decoration:
+                          const InputDecoration(
+                        labelText: 'Telefone',
+                        hintText:
+                            '(11) 99999-9999',
+                        border:
+                            OutlineInputBorder(),
                       ),
                     ),
-                  )
-                  .toList(),
-              onChanged: (template) {
 
-                setState(() {
-                  _templateSelecionado =
-                      template;
-                });
+                    const SizedBox(height: 12),
 
-                gerarMensagem();
-              },
+                    TextField(
+                      controller:
+                          _nomeController,
+                      onChanged: (_) =>
+                          gerarMensagem(),
+                      decoration:
+                          const InputDecoration(
+                        labelText: 'Nome',
+                        hintText:
+                            'Ex.: João Silva',
+                        border:
+                            OutlineInputBorder(),
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    TextField(
+                      controller:
+                          _empresaController,
+                      onChanged: (_) =>
+                          gerarMensagem(),
+                      decoration:
+                          const InputDecoration(
+                        labelText: 'Empresa',
+                        hintText:
+                            'Ex.: ABC LTDA',
+                        border:
+                            OutlineInputBorder(),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            Card(
+              elevation: 2,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment:
+                      CrossAxisAlignment.start,
+                  children: [
+
+                    const Row(
+                      children: [
+                        Icon(Icons.article),
+                        SizedBox(width: 8),
+                        Text(
+                          'Template',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight:
+                                FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    DropdownButtonFormField<
+                        TemplateMessage>(
+                      value:
+                          _templateSelecionado,
+                      decoration:
+                          const InputDecoration(
+                        border:
+                            OutlineInputBorder(),
+                      ),
+                      items: _templates
+                          .map(
+                            (template) =>
+                                DropdownMenuItem(
+                              value: template,
+                              child: Text(
+                                template.nome,
+                              ),
+                            ),
+                          )
+                          .toList(),
+                      onChanged: (template) {
+
+                        setState(() {
+                          _templateSelecionado =
+                              template;
+                        });
+
+                        gerarMensagem();
+                      },
+                    ),
+                  ],
+                ),
+              ),
             ),
 
             const SizedBox(height: 24),
 
-            const Text(
-              'Prévia da Mensagem',
-              style: TextStyle(
-                fontWeight:
-                    FontWeight.bold,
-                fontSize: 16,
-              ),
+            const Row(
+              children: [
+                Icon(Icons.message),
+                SizedBox(width: 8),
+                Text(
+                  'Prévia da Mensagem',
+                  style: TextStyle(
+                    fontWeight:
+                        FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
+              ],
             ),
 
             const SizedBox(height: 12),
 
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(16),
+              padding:
+                  const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.grey.shade100,
+                color: Colors.blue.shade50,
                 border: Border.all(
-                  color: Colors.grey.shade300,
+                  color:
+                      Colors.blue.shade100,
                 ),
-                borderRadius: BorderRadius.circular(
+                borderRadius:
+                    BorderRadius.circular(
                   12,
                 ),
               ),
@@ -325,7 +399,13 @@ class _HomeScreenState
 
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
+              child: OutlinedButton.icon(
+                icon: const Icon(
+                  Icons.copy,
+                ),
+                label: const Text(
+                  'COPIAR MENSAGEM',
+                ),
                 onPressed: () async {
 
                   await Clipboard.setData(
@@ -336,7 +416,8 @@ class _HomeScreenState
 
                   if (!mounted) return;
 
-                  ScaffoldMessenger.of(context)
+                  ScaffoldMessenger.of(
+                          context)
                       .showSnackBar(
                     const SnackBar(
                       content: Text(
@@ -345,60 +426,83 @@ class _HomeScreenState
                     ),
                   );
                 },
-                child: const Text(
-                  'COPIAR MENSAGEM',
-                ),
               ),
             ),
 
+            const SizedBox(height: 12),
+
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
-                  onPressed: () async {
-
-                    if (_telefoneController.text
-                        .trim()
-                        .isEmpty) {
-
-                      ScaffoldMessenger.of(context)
-                          .showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'Informe o telefone',
-                          ),
-                        ),
-                      );
-
-                      return;
-                    }
-
-                    await _historyRepository.inserir(
-                      ContactHistory(
-                        telefone:
-                            _telefoneController.text,
-                        nome:
-                            _nomeController.text,
-                        empresa:
-                            _empresaController.text,
-                        templateNome:
-                            _templateSelecionado?.nome ?? '',
-                        favorito: false,
-                        criadoEm:
-                            DateTime.now(),
-                      )
-                    );    
-
-                    await WhatsAppService.abrirWhatsApp(
-                      telefone:
-                          _telefoneController.text,
-                      mensagem:
-                          _mensagemGerada,
-                    );
-                  },
-                  child: const Text(
-                    'ABRIR WHATSAPP',
+              child: ElevatedButton.icon(
+                icon: const Icon(
+                  Icons.chat,
+                ),
+                label: const Text(
+                  'ABRIR WHATSAPP',
+                ),
+                style:
+                    ElevatedButton.styleFrom(
+                  backgroundColor:
+                      Colors.green,
+                  foregroundColor:
+                      Colors.white,
+                  minimumSize:
+                      const Size(
+                    double.infinity,
+                    52,
                   ),
-                )
+                ),
+                onPressed: () async {
+
+                  if (_telefoneController
+                      .text
+                      .trim()
+                      .isEmpty) {
+
+                    ScaffoldMessenger.of(
+                            context)
+                        .showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Informe o telefone',
+                        ),
+                      ),
+                    );
+
+                    return;
+                  }
+
+                  await _historyRepository
+                      .inserir(
+                    ContactHistory(
+                      telefone:
+                          _telefoneController
+                              .text,
+                      nome:
+                          _nomeController.text,
+                      empresa:
+                          _empresaController
+                              .text,
+                      templateNome:
+                          _templateSelecionado
+                                  ?.nome ??
+                              '',
+                      favorito: false,
+                      criadoEm:
+                          DateTime.now(),
+                    ),
+                  );
+
+                  await WhatsAppService
+                      .abrirWhatsApp(
+                    telefone:
+                        _telefoneController
+                            .text,
+                    mensagem:
+                        _mensagemGerada,
+                  );
+                },
+              ),
             ),
           ],
         ),
