@@ -107,22 +107,24 @@ class _TemplatesScreenState
                 caminho,
               );
 
-              await _repository.importar(
-                templates,
-              );
+              final resumo =
+    await _repository.importar(
+      templates,
+    );
 
-              await carregarTemplates();
+    await carregarTemplates();
 
-              if (!mounted) return;
+    if (!mounted) return;
 
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(
-                const SnackBar(
-                  content: Text(
-                    'Templates importados com sucesso!',
-                  ),
-                ),
-              );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(
+      SnackBar(
+        content: Text(
+          '${resumo['importados']} templates importados • '
+          '${resumo['ignorados']} ignorados',
+        ),
+      ),
+    );
             },
           ),
         ],

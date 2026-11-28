@@ -78,12 +78,15 @@ class TemplateRepository {
       whereArgs: [id],
     );
   }
-  Future<void> importar(
+  Future<Map<String, int>> importar(
     List<TemplateMessage> templates,
   ) async {
 
     final db =
         await DatabaseHelper.instance.database;
+
+    int importados = 0;
+    int ignorados = 0;
 
     for (final template in templates) {
 
@@ -96,6 +99,7 @@ class TemplateRepository {
       );
 
       if (existente.isNotEmpty) {
+        ignorados++;
         continue;
       }
 
@@ -103,6 +107,13 @@ class TemplateRepository {
         'templates',
         template.toMap(),
       );
+
+      importados++;
     }
+
+    return {
+      'importados': importados,
+      'ignorados': ignorados,
+    };
   }
 }

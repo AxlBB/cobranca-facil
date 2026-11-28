@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:path_provider/path_provider.dart';
+
 import '../models/template_message.dart';
-import 'dart:convert';
-import 'dart:io';
 
 class TemplateBackupService {
 
