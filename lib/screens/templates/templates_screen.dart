@@ -5,6 +5,7 @@ import '../../models/template_message.dart';
 import '../../repositories/template_repository.dart';
 import '../../services/template_backup_service.dart';
 import 'edit_template_screen.dart';
+import 'package:file_picker/file_picker.dart';
 
 class TemplatesScreen extends StatefulWidget {
   const TemplatesScreen({super.key});
@@ -73,6 +74,54 @@ class _TemplatesScreenState
                 ],
                 text:
                     'Backup dos templates do Cobrança Fácil',
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(
+              Icons.download,
+            ),
+            tooltip: 'Importar Templates',
+            onPressed: () async {
+
+              final resultado =
+                  await FilePicker.platform.pickFiles(
+                type: FileType.custom,
+                allowedExtensions: ['json'],
+              );
+
+              if (resultado == null) {
+                return;
+              }
+
+              final caminho =
+                  resultado.files.single.path;
+
+              if (caminho == null) {
+                return;
+              }
+
+              final templates =
+                  await TemplateBackupService
+                      .importarArquivo(
+                caminho,
+              );
+
+              await _repository.importar(
+                templates,
+              );
+
+              await carregarTemplates();
+
+              if (!mounted) return;
+
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'Templates importados com sucesso!',
+                  ),
+                ),
               );
             },
           ),

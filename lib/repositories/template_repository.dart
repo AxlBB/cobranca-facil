@@ -78,4 +78,31 @@ class TemplateRepository {
       whereArgs: [id],
     );
   }
+  Future<void> importar(
+    List<TemplateMessage> templates,
+  ) async {
+
+    final db =
+        await DatabaseHelper.instance.database;
+
+    for (final template in templates) {
+
+      final existente =
+          await db.query(
+        'templates',
+        where: 'nome = ?',
+        whereArgs: [template.nome],
+        limit: 1,
+      );
+
+      if (existente.isNotEmpty) {
+        continue;
+      }
+
+      await db.insert(
+        'templates',
+        template.toMap(),
+      );
+    }
+  }
 }

@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:path_provider/path_provider.dart';
-
 import '../models/template_message.dart';
+import 'dart:convert';
+import 'dart:io';
 
 class TemplateBackupService {
 
@@ -40,5 +40,25 @@ class TemplateBackupService {
     );
 
     return arquivo;
+  }
+  static Future<List<TemplateMessage>>
+      importarArquivo(
+    String caminho,
+  ) async {
+
+    final arquivo = File(caminho);
+
+    final conteudo =
+        await arquivo.readAsString();
+
+    final lista =
+        jsonDecode(conteudo) as List;
+
+    return lista
+        .map(
+          (item) =>
+              TemplateMessage.fromJson(item),
+        )
+        .toList();
   }
 }
