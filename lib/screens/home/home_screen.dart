@@ -131,9 +131,10 @@ class _HomeScreenState
               Icons.history,
             ),
             tooltip: 'Histórico',
-            onPressed: () {
+            onPressed: () async {
 
-              Navigator.push(
+              final contato =
+                  await Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (_) =>
@@ -141,6 +142,20 @@ class _HomeScreenState
                 ),
               );
 
+              if (contato == null) {
+                return;
+              }
+
+              _telefoneController.text =
+                  contato.telefone;
+
+              _nomeController.text =
+                  contato.nome;
+
+              _empresaController.text =
+                  contato.empresa;
+
+              gerarMensagem();
             },
           ),
 

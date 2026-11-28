@@ -42,4 +42,18 @@ class HistoryRepository {
       'historico',
     );
   }
+
+  Future<void> excluir(
+    int id,
+  ) async {
+
+    final db =
+        await DatabaseHelper.instance.database;
+
+    await db.delete(
+      'historico',
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
 }

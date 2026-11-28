@@ -17,7 +17,12 @@ class _HistoryScreenState
   final _repository =
       HistoryRepository();
 
+  final _buscaController =
+      TextEditingController();
+
   List<ContactHistory> historico = [];
+
+  List<ContactHistory> historicoFiltrado = [];
 
   bool loading = true;
 
@@ -28,13 +33,45 @@ class _HistoryScreenState
   }
 
   Future<void> carregarHistorico() async {
-
     final lista =
         await _repository.listar();
 
     setState(() {
       historico = lista;
+      historicoFiltrado = lista;
       loading = false;
+    });
+  }
+
+  void filtrarHistorico(
+    String termo,
+  ) {
+    final busca =
+        termo.toLowerCase().trim();
+
+    setState(() {
+
+      if (busca.isEmpty) {
+        historicoFiltrado =
+            historico;
+        return;
+      }
+
+      historicoFiltrado =
+          historico.where((item) {
+
+        return item.nome
+                .toLowerCase()
+                .contains(busca) ||
+
+            item.empresa
+                .toLowerCase()
+                .contains(busca) ||
+
+            item.telefone
+                .contains(busca);
+
+      }).toList();
     });
   }
 
@@ -60,7 +97,8 @@ class _HistoryScreenState
             icon: const Icon(
               Icons.delete_forever,
             ),
-            tooltip: 'Limpar histórico',
+            tooltip:
+                'Limpar histórico',
             onPressed: () async {
 
               final confirmar =
@@ -99,7 +137,6 @@ class _HistoryScreenState
                           'Limpar',
                         ),
                       ),
-
                     ],
                   );
                 },
@@ -113,89 +150,221 @@ class _HistoryScreenState
 
               await carregarHistorico();
             },
-
           ),
         ],
       ),
-      body: historico.isEmpty
+      body: Column(
+        children: [
 
-          ? const Center(
-              child: Text(
-                'Nenhum contato encontrado',
-              ),
-            )
-
-          : ListView.builder(
-              itemCount: historico.length,
-              itemBuilder:
-                  (context, index) {
-
-                final item =
-                    historico[index];
-
-                return Card(
-                  margin: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 4,
-                  ),
-                  child: ListTile(
-                    leading: const CircleAvatar(
-                      child: Icon(
-                        Icons.history,
-                      ),
-                    ),
-
-                    title: Text(
-                      item.nome.isEmpty
-                          ? item.telefone
-                          : item.nome,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-
-                    subtitle: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
-                      children: [
-                        Text(item.empresa),
-
-                        const SizedBox(height: 4),
-
-                        Text(
-                          item.telefone,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    trailing: Column(
-                      mainAxisAlignment:
-                          MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          item.templateNome,
-                          style: const TextStyle(
-                            fontSize: 11,
-                          ),
-                        ),
-
-                        Text(
-                          '${item.criadoEm.day}/${item.criadoEm.month}',
-                          style: const TextStyle(
-                            fontSize: 10,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
+          Padding(
+            padding:
+                const EdgeInsets.all(
+              12,
             ),
+            child: TextField(
+              controller:
+                  _buscaController,
+              onChanged:
+                  filtrarHistorico,
+              decoration:
+                  const InputDecoration(
+                prefixIcon:
+                    Icon(Icons.search),
+                labelText:
+                    'Buscar contato',
+                border:
+                    OutlineInputBorder(),
+              ),
+            ),
+          ),
+
+          Expanded(
+            child:
+                historicoFiltrado.isEmpty
+
+                    ? const Center(
+                        child: Text(
+                          'Nenhum contato encontrado',
+                        ),
+                      )
+
+                    : ListView.builder(
+                        itemCount:
+                            historicoFiltrado
+                                .length,
+                        itemBuilder:
+                            (context,
+                                index) {
+
+                          final item =
+                              historicoFiltrado[
+                                  index];
+
+                          return Card(
+                            margin:
+                                const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 4,
+                            ),
+                            child: ListTile(
+
+                              onTap: () {
+                                Navigator.pop(
+                                  context,
+                                  item,
+                                );
+                              },
+
+                              onLongPress:
+                                  () async {
+
+                                final confirmar =
+                                    await showDialog<bool>(
+                                  context:
+                                      context,
+                                  builder:
+                                      (
+                                    context,
+                                  ) {
+                                    return AlertDialog(
+                                      title:
+                                          const Text(
+                                        'Excluir Contato',
+                                      ),
+                                      content:
+                                          const Text(
+                                        'Deseja excluir este contato?',
+                                      ),
+                                      actions: [
+
+                                        TextButton(
+                                          onPressed:
+                                              () {
+                                            Navigator.pop(
+                                              context,
+                                              false,
+                                            );
+                                          },
+                                          child:
+                                              const Text(
+                                            'Cancelar',
+                                          ),
+                                        ),
+
+                                        TextButton(
+                                          onPressed:
+                                              () {
+                                            Navigator.pop(
+                                              context,
+                                              true,
+                                            );
+                                          },
+                                          child:
+                                              const Text(
+                                            'Excluir',
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                );
+
+                                if (confirmar !=
+                                    true) {
+                                  return;
+                                }
+
+                                await _repository
+                                    .excluir(
+                                  item.id!,
+                                );
+
+                                await carregarHistorico();
+                              },
+
+                              leading:
+                                  const CircleAvatar(
+                                child: Icon(
+                                  Icons.history,
+                                ),
+                              ),
+
+                              title: Text(
+                                item.nome
+                                        .isEmpty
+                                    ? item
+                                        .telefone
+                                    : item.nome,
+                                style:
+                                    const TextStyle(
+                                  fontWeight:
+                                      FontWeight.bold,
+                                ),
+                              ),
+
+                              subtitle:
+                                  Column(
+                                crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                children: [
+
+                                  Text(
+                                    item.empresa,
+                                  ),
+
+                                  const SizedBox(
+                                    height: 4,
+                                  ),
+
+                                  Text(
+                                    item
+                                        .telefone,
+                                    style:
+                                        const TextStyle(
+                                      fontSize:
+                                          12,
+                                      color:
+                                          Colors.grey,
+                                    ),
+                                  ),
+                                ],
+                              ),
+
+                              trailing:
+                                  Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.center,
+                                children: [
+
+                                  Text(
+                                    item
+                                        .templateNome,
+                                    style:
+                                        const TextStyle(
+                                      fontSize:
+                                          11,
+                                    ),
+                                  ),
+
+                                  Text(
+                                    '${item.criadoEm.day}/${item.criadoEm.month}',
+                                    style:
+                                        const TextStyle(
+                                      fontSize:
+                                          10,
+                                      color:
+                                          Colors.grey,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+          ),
+        ],
+      ),
     );
   }
 }
