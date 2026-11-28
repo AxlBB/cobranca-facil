@@ -23,7 +23,7 @@ class HistoryRepository {
 
     final result = await db.query(
       'historico',
-      orderBy: 'criado_em DESC',
+      orderBy: 'favorito DESC, criado_em DESC',
     );
 
     return result
@@ -56,4 +56,39 @@ class HistoryRepository {
       whereArgs: [id],
     );
   }
+
+  Future<void> favoritar(
+    int id,
+  ) async {
+
+    final db =
+        await DatabaseHelper.instance.database;
+
+    await db.update(
+      'historico',
+      {
+        'favorito': 1,
+      },
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  Future<void> desfavoritar(
+    int id,
+  ) async {
+
+    final db =
+        await DatabaseHelper.instance.database;
+
+    await db.update(
+      'historico',
+      {
+        'favorito': 0,
+      },
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
 }

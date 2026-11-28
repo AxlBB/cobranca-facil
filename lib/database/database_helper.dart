@@ -3,7 +3,7 @@ import 'package:sqflite/sqflite.dart';
 
 class DatabaseHelper {
   static const _databaseName = 'cobranca_facil.db';
-  static const _databaseVersion = 2;
+  static const _databaseVersion = 3;
 
   DatabaseHelper._();
 
@@ -60,13 +60,14 @@ class DatabaseHelper {
 
     await db.execute('''
       CREATE TABLE historico(
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        telefone TEXT NOT NULL,
-        nome TEXT,
-        empresa TEXT,
-        template_nome TEXT,
-        criado_em TEXT NOT NULL
-      )
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      telefone TEXT NOT NULL,
+      nome TEXT,
+      empresa TEXT,
+      template_nome TEXT,
+      favorito INTEGER DEFAULT 0,
+      criado_em TEXT NOT NULL
+    )
     ''');
 
     await db.insert(
@@ -96,7 +97,13 @@ class DatabaseHelper {
           criado_em TEXT NOT NULL
         )
       ''');
+    }
 
+    if (oldVersion < 3) {
+      await db.execute('''
+        ALTER TABLE historico 
+        ADD COLUMN favorito INTEGER DEFAULT 0
+      ''');
     }
   }
 }

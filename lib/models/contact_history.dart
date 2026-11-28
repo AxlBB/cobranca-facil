@@ -4,6 +4,7 @@ class ContactHistory {
   final String nome;
   final String empresa;
   final String templateNome;
+  final bool favorito;
   final DateTime criadoEm;
 
   ContactHistory({
@@ -12,6 +13,7 @@ class ContactHistory {
     required this.nome,
     required this.empresa,
     required this.templateNome,
+    required this.favorito,
     required this.criadoEm,
   });
 
@@ -22,6 +24,7 @@ class ContactHistory {
       'nome': nome,
       'empresa': empresa,
       'template_nome': templateNome,
+      'favorito': favorito ? 1 : 0,
       'criado_em': criadoEm.toIso8601String(),
     };
   }
@@ -36,6 +39,8 @@ class ContactHistory {
       empresa: map['empresa'] ?? '',
       templateNome:
           map['template_nome'] ?? '',
+      favorito:
+          (map['favorito'] ?? 0) == 1,
       criadoEm: DateTime.parse(
         map['criado_em'],
       ),

@@ -382,9 +382,10 @@ class _HomeScreenState
                             _empresaController.text,
                         templateNome:
                             _templateSelecionado?.nome ?? '',
+                        favorito: false,
                         criadoEm:
                             DateTime.now(),
-                      ),
+                      )
                     );    
 
                     await WhatsAppService.abrirWhatsApp(

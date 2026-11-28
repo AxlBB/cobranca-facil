@@ -241,6 +241,7 @@ class _HistoryScreenState
                               vertical: 4,
                             ),
                             child: ListTile(
+                              isThreeLine: true,
 
                               onTap: () {
                                 Navigator.pop(
@@ -336,60 +337,67 @@ class _HistoryScreenState
                                 ),
                               ),
 
-                              subtitle:
-                                  Column(
+                              subtitle: Column(
                                 crossAxisAlignment:
                                     CrossAxisAlignment.start,
                                 children: [
 
-                                  Text(
-                                    item.empresa,
-                                  ),
+                                  Text(item.empresa),
 
-                                  const SizedBox(
-                                    height: 4,
-                                  ),
+                                  const SizedBox(height: 4),
 
                                   Text(
-                                    item
-                                        .telefone,
-                                    style:
-                                        const TextStyle(
-                                      fontSize:
-                                          12,
-                                      color:
-                                          Colors.grey,
+                                    item.telefone,
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.grey,
                                     ),
                                   ),
-                                ],
-                              ),
 
-                              trailing:
-                                  Column(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.center,
-                                children: [
-
-                                  Text(
-                                    item
-                                        .templateNome,
-                                    style:
-                                        const TextStyle(
-                                      fontSize:
-                                          11,
-                                    ),
-                                  ),
+                                  const SizedBox(height: 2),
 
                                   Text(
                                     formatarData(
                                       item.criadoEm,
                                     ),
                                     style: const TextStyle(
-                                      fontSize: 10,
+                                      fontSize: 11,
                                       color: Colors.grey,
                                     ),
                                   ),
                                 ],
+                              ),
+
+                              trailing: SizedBox(
+                                width: 40,
+                                child: GestureDetector(
+                                  onTap: () async {
+
+                                    if (item.favorito) {
+
+                                      await _repository.desfavoritar(
+                                        item.id!,
+                                      );
+
+                                    } else {
+
+                                      await _repository.favoritar(
+                                        item.id!,
+                                      );
+
+                                    }
+
+                                    await carregarHistorico();
+                                  },
+                                  child: Icon(
+                                    item.favorito
+                                        ? Icons.star
+                                        : Icons.star_border,
+                                    color: item.favorito
+                                        ? Colors.amber
+                                        : Colors.grey,
+                                  ),
+                                ),
                               ),
                             ),
                           );
