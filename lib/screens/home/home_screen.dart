@@ -7,6 +7,7 @@ import '../../models/template_message.dart';
 import '../../repositories/settings_repository.dart';
 import '../../repositories/template_repository.dart';
 import '../../services/template_service.dart';
+import '../../services/whatsapp_service.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -271,11 +272,35 @@ class _HomeScreenState
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: gerarMensagem,
-                child: const Text(
-                  'GERAR',
-                ),
-              ),
+                  onPressed: () async {
+
+                    if (_telefoneController.text
+                        .trim()
+                        .isEmpty) {
+
+                      ScaffoldMessenger.of(context)
+                          .showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Informe o telefone',
+                          ),
+                        ),
+                      );
+
+                      return;
+                    }
+
+                    await WhatsAppService.abrirWhatsApp(
+                      telefone:
+                          _telefoneController.text,
+                      mensagem:
+                          _mensagemGerada,
+                    );
+                  },
+                  child: const Text(
+                    'ABRIR WHATSAPP',
+                  ),
+                )
             ),
           ],
         ),
