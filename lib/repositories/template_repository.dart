@@ -20,6 +20,23 @@ class TemplateRepository {
         .toList();
   }
 
+  Future<List<TemplateMessage>>
+      listarTodos() async {
+
+    final db =
+        await DatabaseHelper.instance.database;
+
+    final result = await db.query(
+      'templates',
+    );
+
+    return result
+        .map(
+          (e) => TemplateMessage.fromMap(e),
+        )
+        .toList();
+  }
+
   Future<int> inserir(
     TemplateMessage template,
   ) async {
@@ -30,20 +47,6 @@ class TemplateRepository {
     return await db.insert(
       'templates',
       template.toMap(),
-    );
-  }
-
-  Future<int> excluir(
-    int id,
-  ) async {
-
-    final db =
-        await DatabaseHelper.instance.database;
-
-    return await db.delete(
-      'templates',
-      where: 'id = ?',
-      whereArgs: [id],
     );
   }
 
@@ -60,5 +63,19 @@ class TemplateRepository {
       where: 'id = ?',
       whereArgs: [template.id],
     );
-}
+  }
+
+  Future<int> excluir(
+    int id,
+  ) async {
+
+    final db =
+        await DatabaseHelper.instance.database;
+
+    return await db.delete(
+      'templates',
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
 }

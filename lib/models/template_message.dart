@@ -40,4 +40,20 @@ class TemplateMessage {
           : null,
     );
   }
+  Map<String, dynamic> toJson() {
+  return {
+    'nome': nome,
+    'conteudo': conteudo,
+  };
+}
+
+factory TemplateMessage.fromJson(
+  Map<String, dynamic> json,
+    ) {
+      return TemplateMessage(
+        nome: json['nome'],
+        conteudo: json['conteudo'],
+        criadoEm: DateTime.now(),
+      );
+    }
 }

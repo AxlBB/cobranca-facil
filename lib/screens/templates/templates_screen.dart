@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../models/template_message.dart';
 import '../../repositories/template_repository.dart';
+import '../../services/template_backup_service.dart';
 import 'edit_template_screen.dart';
 
 class TemplatesScreen extends StatefulWidget {
@@ -44,6 +46,37 @@ class _TemplatesScreenState
         title: const Text(
           'Templates',
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(
+              Icons.upload_file,
+            ),
+            tooltip:
+                'Exportar Templates',
+            onPressed: () async {
+
+              final templates =
+                  await _repository
+                      .listarTodos();
+
+              final arquivo =
+                  await TemplateBackupService
+                      .gerarArquivo(
+                templates,
+              );
+
+              await Share.shareXFiles(
+                [
+                  XFile(
+                    arquivo.path,
+                  ),
+                ],
+                text:
+                    'Backup dos templates do Cobrança Fácil',
+              );
+            },
+          ),
+        ],
       ),
       floatingActionButton:
           FloatingActionButton(
@@ -88,26 +121,35 @@ class _TemplatesScreenState
                           MaterialPageRoute(
                             builder: (_) =>
                                 EditTemplateScreen(
-                              template: template,
+                              template:
+                                  template,
                             ),
                           ),
                         );
 
                         await carregarTemplates();
                       },
-                      onLongPress: () async {
+                      onLongPress:
+                          () async {
+
                         final confirmar =
-                            await showDialog<bool>(
-                          context: context,
-                          builder: (context) {
+                            await showDialog<
+                                bool>(
+                          context:
+                              context,
+                          builder:
+                              (context) {
                             return AlertDialog(
-                              title: const Text(
+                              title:
+                                  const Text(
                                 'Excluir Template',
                               ),
-                              content: const Text(
+                              content:
+                                  const Text(
                                 'Deseja realmente excluir este template?',
                               ),
                               actions: [
+
                                 TextButton(
                                   onPressed:
                                       () {
@@ -121,6 +163,7 @@ class _TemplatesScreenState
                                     'Cancelar',
                                   ),
                                 ),
+
                                 TextButton(
                                   onPressed:
                                       () {
