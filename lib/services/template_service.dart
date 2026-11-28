@@ -1,29 +1,47 @@
 class TemplateService {
-
   static String processar({
     required String template,
     String? analista,
     String? nome,
     String? empresa,
   }) {
-
     String resultado = template;
 
     resultado = resultado.replaceAll(
       '{ANALISTA}',
-      analista ?? '',
+      analista?.trim() ?? '',
     );
 
     resultado = resultado.replaceAll(
       '{NOME}',
-      nome ?? '',
+      nome?.trim() ?? '',
     );
 
     resultado = resultado.replaceAll(
       '{EMPRESA}',
-      empresa ?? '',
+      empresa?.trim() ?? '',
     );
 
-    return resultado;
+    resultado = resultado.replaceAll(
+      RegExp(r' +'),
+      ' ',
+    );
+
+    resultado = resultado.replaceAll(
+      RegExp(r'\n{3,}'),
+      '\n\n',
+    );
+
+    resultado = resultado.replaceAll(
+      'Olá .',
+      'Olá.',
+    );
+
+    resultado = resultado.replaceAll(
+      'empresa .',
+      'empresa.',
+    );
+
+    return resultado.trim();
   }
 }

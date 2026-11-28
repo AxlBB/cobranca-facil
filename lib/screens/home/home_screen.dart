@@ -8,6 +8,8 @@ import '../../repositories/settings_repository.dart';
 import '../../repositories/template_repository.dart';
 import '../../services/template_service.dart';
 import '../../services/whatsapp_service.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_multi_formatter/flutter_multi_formatter.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -164,15 +166,19 @@ class _HomeScreenState
           children: [
 
             TextField(
-              controller:
-                  _telefoneController,
-              decoration:
-                  const InputDecoration(
-                labelText: 'Telefone',
-                border:
-                    OutlineInputBorder(),
+                controller: _telefoneController,
+                keyboardType: TextInputType.phone,
+                inputFormatters: [
+                  PhoneInputFormatter(
+                    defaultCountryCode: 'BR',
+                  ),
+                ],
+                decoration: const InputDecoration(
+                  labelText: 'Telefone',
+                  hintText: '(11) 99999-9999',
+                  border: OutlineInputBorder(),
+                ),
               ),
-            ),
 
             const SizedBox(height: 12),
 
@@ -184,6 +190,7 @@ class _HomeScreenState
               decoration:
                   const InputDecoration(
                 labelText: 'Nome',
+                hintText: 'Ex.: João Silva',
                 border:
                     OutlineInputBorder(),
               ),
@@ -199,6 +206,7 @@ class _HomeScreenState
               decoration:
                   const InputDecoration(
                 labelText: 'Empresa',
+                hintText: 'Ex.: ABC LTDA',
                 border:
                     OutlineInputBorder(),
               ),
@@ -241,7 +249,7 @@ class _HomeScreenState
             const SizedBox(height: 24),
 
             const Text(
-              'Mensagem Gerada',
+              'Prévia da Mensagem',
               style: TextStyle(
                 fontWeight:
                     FontWeight.bold,
@@ -253,21 +261,54 @@ class _HomeScreenState
 
             Container(
               width: double.infinity,
-              padding:
-                  const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                border: Border.all(),
-                borderRadius:
-                    BorderRadius.circular(
-                  8,
+                color: Colors.grey.shade100,
+                border: Border.all(
+                  color: Colors.grey.shade300,
+                ),
+                borderRadius: BorderRadius.circular(
+                  12,
                 ),
               ),
-              child: Text(
+              child: SelectableText(
                 _mensagemGerada,
+                style: const TextStyle(
+                  fontSize: 15,
+                  height: 1.5,
+                ),
               ),
             ),
 
             const SizedBox(height: 24),
+
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () async {
+
+                  await Clipboard.setData(
+                    ClipboardData(
+                      text: _mensagemGerada,
+                    ),
+                  );
+
+                  if (!mounted) return;
+
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        'Mensagem copiada!',
+                      ),
+                    ),
+                  );
+                },
+                child: const Text(
+                  'COPIAR MENSAGEM',
+                ),
+              ),
+            ),
 
             SizedBox(
               width: double.infinity,
