@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/contact_history.dart';
 import '../../repositories/history_repository.dart';
+import 'package:intl/intl.dart';
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
@@ -74,6 +75,39 @@ class _HistoryScreenState
       }).toList();
     });
   }
+
+  String formatarData(
+  DateTime data,
+) {
+  final agora = DateTime.now();
+
+  final hoje = DateTime(
+    agora.year,
+    agora.month,
+    agora.day,
+  );
+
+  final dataSemHora = DateTime(
+    data.year,
+    data.month,
+    data.day,
+  );
+
+  final diferenca =
+      hoje.difference(dataSemHora).inDays;
+
+  if (diferenca == 0) {
+    return 'Hoje ${DateFormat('HH:mm').format(data)}';
+  }
+
+  if (diferenca == 1) {
+    return 'Ontem ${DateFormat('HH:mm').format(data)}';
+  }
+
+  return DateFormat(
+    'dd/MM/yyyy',
+  ).format(data);
+}
 
   @override
   Widget build(BuildContext context) {
@@ -347,13 +381,12 @@ class _HistoryScreenState
                                   ),
 
                                   Text(
-                                    '${item.criadoEm.day}/${item.criadoEm.month}',
-                                    style:
-                                        const TextStyle(
-                                      fontSize:
-                                          10,
-                                      color:
-                                          Colors.grey,
+                                    formatarData(
+                                      item.criadoEm,
+                                    ),
+                                    style: const TextStyle(
+                                      fontSize: 10,
+                                      color: Colors.grey,
                                     ),
                                   ),
                                 ],
