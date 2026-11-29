@@ -44,7 +44,7 @@ class _TemplatesScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor:
-          const Color(0xFFF5F9FF),
+          Colors.grey.shade200,
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.white,
@@ -158,6 +158,10 @@ class _TemplatesScreenState
       ),
       floatingActionButton:
           FloatingActionButton.extended(
+        backgroundColor:
+            Colors.green,
+        foregroundColor:
+            Colors.white,
         onPressed: () async {
           await Navigator.push(
             context,
@@ -241,38 +245,40 @@ class _TemplatesScreenState
                   children: [
 
                     Container(
-                      width:
-                          double.infinity,
-                      margin:
-                          const EdgeInsets
-                              .all(
-                        12,
-                      ),
-                      padding:
-                          const EdgeInsets
-                              .all(
-                        16,
-                      ),
-                      decoration:
-                          BoxDecoration(
-                        color: Colors
-                            .blue
-                            .shade50,
+                      width: double.infinity,
+                      margin: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border.all(
+                          color: Colors.blue.shade100,
+                        ),
                         borderRadius:
-                            BorderRadius
-                                .circular(
+                            BorderRadius.circular(
                           12,
                         ),
                       ),
-                      child: Text(
-                        '${templates.length} templates cadastrados',
-                        style:
-                            const TextStyle(
-                          fontSize: 16,
-                          fontWeight:
-                              FontWeight
-                                  .bold,
-                        ),
+                      child: Row(
+                        children: [
+
+                          Icon(
+                            Icons.dashboard,
+                            color:
+                                Colors.blue.shade700,
+                          ),
+
+                          const SizedBox(width: 8),
+
+                          Text(
+                            '${templates.length} templates cadastrados',
+                            style:
+                                const TextStyle(
+                              fontSize: 16,
+                              fontWeight:
+                                  FontWeight.bold,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
 
@@ -300,23 +306,23 @@ class _TemplatesScreenState
                             ),
                             child:
                                 ListTile(
-                              leading:
-                                  const CircleAvatar(
-                                child:
-                                    Icon(
-                                  Icons
-                                      .article,
+                              leading: CircleAvatar(
+                                backgroundColor:
+                                    Colors.blue.shade100,
+                                child: Icon(
+                                  Icons.description,
+                                  color:
+                                      Colors.blue.shade800,
                                 ),
                               ),
 
-                              title:
-                                  Text(
-                                template
-                                    .nome,
+                              title: Text(
+                                template.nome,
                                 style:
                                     const TextStyle(
                                   fontWeight:
                                       FontWeight.bold,
+                                  fontSize: 20,
                                 ),
                               ),
 

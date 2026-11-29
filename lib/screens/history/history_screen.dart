@@ -123,11 +123,14 @@ class _HistoryScreenState
 
     return Scaffold(
       backgroundColor:
-          const Color(0xFFF5F9FF),
+          Colors.grey.shade200,
       appBar: AppBar(
-          title: const Text(
+        title: const Text(
           'Histórico',
         ),
+        elevation: 0,
+        backgroundColor: Colors.white,
+        foregroundColor: Colors.black,
         actions: [
           IconButton(
             icon: const Icon(
@@ -202,14 +205,20 @@ class _HistoryScreenState
                   _buscaController,
               onChanged:
                   filtrarHistorico,
-              decoration:
-                  const InputDecoration(
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: Colors.white,
                 prefixIcon:
-                    Icon(Icons.search),
+                    const Icon(Icons.search),
                 labelText:
                     'Buscar contato',
                 border:
-                    OutlineInputBorder(),
+                    OutlineInputBorder(
+                  borderRadius:
+                      BorderRadius.circular(
+                    12,
+                  ),
+                ),
               ),
             ),
           ),
@@ -218,11 +227,34 @@ class _HistoryScreenState
             child:
                 historicoFiltrado.isEmpty
 
-                    ? const Center(
-                        child: Text(
-                          'Nenhum contato encontrado',
-                        ),
-                      )
+                    ? Center(
+                      child: Column(
+                        mainAxisAlignment:
+                            MainAxisAlignment.center,
+                        children: [
+
+                          Icon(
+                            Icons.history,
+                            size: 80,
+                            color:
+                                Colors.grey.shade400,
+                          ),
+
+                          const SizedBox(
+                            height: 16,
+                          ),
+
+                          const Text(
+                            'Nenhum contato encontrado',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight:
+                                  FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
 
                     : ListView.builder(
                         itemCount:
@@ -237,10 +269,11 @@ class _HistoryScreenState
                                   index];
 
                           return Card(
+                            elevation: 3,
                             margin:
                                 const EdgeInsets.symmetric(
                               horizontal: 12,
-                              vertical: 4,
+                              vertical: 6,
                             ),
                             child: ListTile(
                               isThreeLine: true,
@@ -319,10 +352,13 @@ class _HistoryScreenState
                                 await carregarHistorico();
                               },
 
-                              leading:
-                                  const CircleAvatar(
+                              leading: CircleAvatar(
+                                backgroundColor:
+                                    Colors.green.shade100,
                                 child: Icon(
                                   Icons.history,
+                                  color:
+                                      Colors.green.shade800,
                                 ),
                               ),
 
@@ -336,6 +372,7 @@ class _HistoryScreenState
                                     const TextStyle(
                                   fontWeight:
                                       FontWeight.bold,
+                                  fontSize: 20,
                                 ),
                               ),
 
@@ -396,7 +433,7 @@ class _HistoryScreenState
                                         ? Icons.star
                                         : Icons.star_border,
                                     color: item.favorito
-                                        ? Colors.amber
+                                        ? Colors.orange
                                         : Colors.grey,
                                   ),
                                 ),

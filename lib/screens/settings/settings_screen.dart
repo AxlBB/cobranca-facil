@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/app_settings.dart';
 import '../../repositories/settings_repository.dart';
+import '../about/about_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -65,60 +66,143 @@ class _SettingsScreenState
     if (_loading) {
       return const Scaffold(
         body: Center(
-          child: CircularProgressIndicator(),
+          child:
+              CircularProgressIndicator(),
         ),
       );
     }
 
     return Scaffold(
-      backgroundColor:
-          const Color(0xFFF5F9FF),
       appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
         title: const Text(
-          'Cobrança Fácil',
+          'Configurações',
         ),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding:
             const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment:
-              CrossAxisAlignment.start,
           children: [
 
-            const Text(
-              'Nome do Analista',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight:
-                    FontWeight.bold,
+            Card(
+              child: Padding(
+                padding:
+                    const EdgeInsets.all(
+                  16,
+                ),
+                child: Column(
+                  crossAxisAlignment:
+                      CrossAxisAlignment.start,
+                  children: [
+
+                    Row(
+                      children: [
+                        CircleAvatar(
+                          backgroundColor:
+                              Colors.green.shade100,
+                          child: Icon(
+                            Icons.person,
+                            color:
+                                Colors.green.shade800,
+                          ),
+                        ),
+
+                        const SizedBox(width: 12),
+
+                        const Text(
+                          'Dados do Analista',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(
+                      height: 16,
+                    ),
+
+                    TextField(
+                      controller:
+                          _controller,
+                      decoration:
+                          const InputDecoration(
+                        labelText:
+                            'Nome do Analista',
+                        hintText:
+                            'Digite seu nome',
+                        border:
+                            OutlineInputBorder(),
+                      ),
+                    ),
+
+                    const SizedBox(
+                      height: 20,
+                    ),
+
+                    SizedBox(
+                      width:
+                          double.infinity,
+                      child:
+                          ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.green,
+                              foregroundColor: Colors.white,
+                              minimumSize: const Size(
+                                double.infinity,
+                                50,
+                              ),
+                            ),
+                            onPressed: _salvar,
+                        icon: const Icon(
+                          Icons.save,
+                        ),
+                        label:
+                            const Text(
+                          'SALVAR',
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
 
-            const SizedBox(height: 12),
-
-            TextField(
-              controller: _controller,
-              decoration:
-                  const InputDecoration(
-                border:
-                    OutlineInputBorder(),
-                hintText:
-                    'Digite seu nome',
-              ),
+            const SizedBox(
+              height: 16,
             ),
 
-            const SizedBox(height: 20),
-
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: _salvar,
-                child:
-                    const Text('SALVAR'),
+            Card(
+              elevation: 3,
+              child: ListTile(
+                leading: CircleAvatar(
+                  backgroundColor:
+                      Colors.blue.shade100,
+                  child: Icon(
+                    Icons.info_outline,
+                    color:
+                        Colors.blue.shade800,
+                  ),
+                ),
+                title: const Text(
+                  'Sobre',
+                ),
+                subtitle: const Text(
+                  'Informações do aplicativo',
+                ),
+                trailing: const Icon(
+                  Icons.chevron_right,
+                ),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          const AboutScreen(),
+                    ),
+                  );
+                },
               ),
             ),
           ],
