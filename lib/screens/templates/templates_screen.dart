@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../models/template_message.dart';
 import '../../repositories/template_repository.dart';
 import '../../services/template_backup_service.dart';
 import 'edit_template_screen.dart';
-import 'package:file_picker/file_picker.dart';
 
 class TemplatesScreen extends StatefulWidget {
   const TemplatesScreen({super.key});
@@ -43,7 +43,12 @@ class _TemplatesScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor:
+          const Color(0xFFF5F9FF),
       appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.white,
+        foregroundColor: Colors.black,
         title: const Text(
           'Templates',
         ),
@@ -51,11 +56,10 @@ class _TemplatesScreenState
           IconButton(
             icon: const Icon(
               Icons.upload_file,
+              color: Colors.green,
             ),
-            tooltip:
-                'Exportar Templates',
+            tooltip: 'Exportar Templates',
             onPressed: () async {
-
               final templates =
                   await _repository
                       .listarTodos();
@@ -77,17 +81,21 @@ class _TemplatesScreenState
               );
             },
           ),
+
           IconButton(
             icon: const Icon(
               Icons.download,
+              color: Colors.blue,
             ),
             tooltip: 'Importar Templates',
             onPressed: () async {
-
               final resultado =
-                  await FilePicker.platform.pickFiles(
+                  await FilePicker.platform
+                      .pickFiles(
                 type: FileType.custom,
-                allowedExtensions: ['json'],
+                allowedExtensions: [
+                  'json'
+                ],
               );
 
               if (resultado == null) {
@@ -95,42 +103,61 @@ class _TemplatesScreenState
               }
 
               final caminho =
-                  resultado.files.single.path;
+                  resultado
+                      .files
+                      .single
+                      .path;
 
               if (caminho == null) {
                 return;
               }
 
-              final templates =
-                  await TemplateBackupService
-                      .importarArquivo(
-                caminho,
-              );
+              try {
+                final templates =
+                    await TemplateBackupService
+                        .importarArquivo(
+                  caminho,
+                );
 
-              final resumo =
-    await _repository.importar(
-      templates,
-    );
+                final resumo =
+                    await _repository
+                        .importar(
+                  templates,
+                );
 
-    await carregarTemplates();
+                await carregarTemplates();
 
-    if (!mounted) return;
+                if (!mounted) return;
 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(
-      SnackBar(
-        content: Text(
-          '${resumo['importados']} templates importados • '
-          '${resumo['ignorados']} ignorados',
-        ),
-      ),
-    );
+                ScaffoldMessenger.of(
+                        context)
+                    .showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      '${resumo['importados']} templates importados • '
+                      '${resumo['ignorados']} ignorados',
+                    ),
+                  ),
+                );
+              } catch (_) {
+                if (!mounted) return;
+
+                ScaffoldMessenger.of(
+                        context)
+                    .showSnackBar(
+                  const SnackBar(
+                    content: Text(
+                      'Arquivo inválido',
+                    ),
+                  ),
+                );
+              }
             },
           ),
         ],
       ),
       floatingActionButton:
-          FloatingActionButton(
+          FloatingActionButton.extended(
         onPressed: () async {
           await Navigator.push(
             context,
@@ -142,8 +169,11 @@ class _TemplatesScreenState
 
           await carregarTemplates();
         },
-        child: const Icon(
+        icon: const Icon(
           Icons.add,
+        ),
+        label: const Text(
+          'Novo Template',
         ),
       ),
       body: loading
@@ -151,112 +181,274 @@ class _TemplatesScreenState
               child:
                   CircularProgressIndicator(),
             )
+
           : templates.isEmpty
-              ? const Center(
-                  child: Text(
-                    'Nenhum template cadastrado',
+
+              ? Center(
+                  child: Column(
+                    mainAxisAlignment:
+                        MainAxisAlignment
+                            .center,
+                    children: [
+                      Icon(
+                        Icons
+                            .article_outlined,
+                        size: 80,
+                        color: Colors
+                            .grey
+                            .shade400,
+                      ),
+
+                      const SizedBox(
+                        height: 16,
+                      ),
+
+                      const Text(
+                        'Nenhum template cadastrado',
+                        style:
+                            TextStyle(
+                          fontSize:
+                              18,
+                          fontWeight:
+                              FontWeight
+                                  .bold,
+                        ),
+                      ),
+
+                      const SizedBox(
+                        height: 8,
+                      ),
+
+                      const Padding(
+                        padding:
+                            EdgeInsets
+                                .symmetric(
+                          horizontal:
+                              32,
+                        ),
+                        child: Text(
+                          'Toque no botão + para criar seu primeiro template',
+                          textAlign:
+                              TextAlign
+                                  .center,
+                        ),
+                      ),
+                    ],
                   ),
                 )
-              : ListView.builder(
-                  itemCount:
-                      templates.length,
-                  itemBuilder:
-                      (context, index) {
-                    final template =
-                        templates[index];
 
-                    return ListTile(
-                      onTap: () async {
-                        await Navigator.push(
+              : Column(
+                  children: [
+
+                    Container(
+                      width:
+                          double.infinity,
+                      margin:
+                          const EdgeInsets
+                              .all(
+                        12,
+                      ),
+                      padding:
+                          const EdgeInsets
+                              .all(
+                        16,
+                      ),
+                      decoration:
+                          BoxDecoration(
+                        color: Colors
+                            .blue
+                            .shade50,
+                        borderRadius:
+                            BorderRadius
+                                .circular(
+                          12,
+                        ),
+                      ),
+                      child: Text(
+                        '${templates.length} templates cadastrados',
+                        style:
+                            const TextStyle(
+                          fontSize: 16,
+                          fontWeight:
+                              FontWeight
+                                  .bold,
+                        ),
+                      ),
+                    ),
+
+                    Expanded(
+                      child:
+                          ListView.builder(
+                        itemCount:
+                            templates.length,
+                        itemBuilder:
+                            (
                           context,
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                EditTemplateScreen(
-                              template:
-                                  template,
+                          index,
+                        ) {
+                          final template =
+                              templates[
+                                  index];
+
+                          return Card(
+                            margin:
+                                const EdgeInsets.symmetric(
+                              horizontal:
+                                  12,
+                              vertical:
+                                  6,
                             ),
-                          ),
-                        );
+                            child:
+                                ListTile(
+                              leading:
+                                  const CircleAvatar(
+                                child:
+                                    Icon(
+                                  Icons
+                                      .article,
+                                ),
+                              ),
 
-                        await carregarTemplates();
-                      },
-                      onLongPress:
-                          () async {
-
-                        final confirmar =
-                            await showDialog<
-                                bool>(
-                          context:
-                              context,
-                          builder:
-                              (context) {
-                            return AlertDialog(
                               title:
-                                  const Text(
-                                'Excluir Template',
+                                  Text(
+                                template
+                                    .nome,
+                                style:
+                                    const TextStyle(
+                                  fontWeight:
+                                      FontWeight.bold,
+                                ),
                               ),
-                              content:
-                                  const Text(
-                                'Deseja realmente excluir este template?',
-                              ),
-                              actions: [
 
-                                TextButton(
-                                  onPressed:
-                                      () {
-                                    Navigator.pop(
+                              subtitle:
+                                  Column(
+                                crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                children: [
+
+                                  const SizedBox(
+                                    height:
+                                        4,
+                                  ),
+
+                                  Text(
+                                    template
+                                        .conteudo,
+                                    maxLines:
+                                        2,
+                                    overflow:
+                                        TextOverflow.ellipsis,
+                                  ),
+
+                                  const SizedBox(
+                                    height:
+                                        8,
+                                  ),
+
+                                  const Text(
+                                    'Toque para editar',
+                                    style:
+                                        TextStyle(
+                                      fontSize:
+                                          11,
+                                      color:
+                                          Colors.grey,
+                                    ),
+                                  ),
+                                ],
+                              ),
+
+                              onTap:
+                                  () async {
+                                await Navigator
+                                    .push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder:
+                                        (_) =>
+                                            EditTemplateScreen(
+                                      template:
+                                          template,
+                                    ),
+                                  ),
+                                );
+
+                                await carregarTemplates();
+                              },
+
+                              onLongPress:
+                                  () async {
+
+                                final confirmar =
+                                    await showDialog<bool>(
+                                  context:
                                       context,
-                                      false,
+                                  builder:
+                                      (
+                                    context,
+                                  ) {
+                                    return AlertDialog(
+                                      title:
+                                          const Text(
+                                        'Excluir Template',
+                                      ),
+                                      content:
+                                          const Text(
+                                        'Deseja realmente excluir este template?',
+                                      ),
+                                      actions: [
+
+                                        TextButton(
+                                          onPressed:
+                                              () {
+                                            Navigator.pop(
+                                              context,
+                                              false,
+                                            );
+                                          },
+                                          child:
+                                              const Text(
+                                            'Cancelar',
+                                          ),
+                                        ),
+
+                                        TextButton(
+                                          onPressed:
+                                              () {
+                                            Navigator.pop(
+                                              context,
+                                              true,
+                                            );
+                                          },
+                                          child:
+                                              const Text(
+                                            'Excluir',
+                                          ),
+                                        ),
+                                      ],
                                     );
                                   },
-                                  child:
-                                      const Text(
-                                    'Cancelar',
-                                  ),
-                                ),
+                                );
 
-                                TextButton(
-                                  onPressed:
-                                      () {
-                                    Navigator.pop(
-                                      context,
-                                      true,
-                                    );
-                                  },
-                                  child:
-                                      const Text(
-                                    'Excluir',
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
-                        );
+                                if (confirmar !=
+                                    true) {
+                                  return;
+                                }
 
-                        if (confirmar !=
-                            true) {
-                          return;
-                        }
+                                await _repository
+                                    .excluir(
+                                  template
+                                      .id!,
+                                );
 
-                        await _repository
-                            .excluir(
-                          template.id!,
-                        );
-
-                        await carregarTemplates();
-                      },
-                      title: Text(
-                        template.nome,
+                                await carregarTemplates();
+                              },
+                            ),
+                          );
+                        },
                       ),
-                      subtitle: Text(
-                        template.conteudo,
-                        maxLines: 2,
-                        overflow:
-                            TextOverflow
-                                .ellipsis,
-                      ),
-                    );
-                  },
+                    ),
+                  ],
                 ),
     );
   }

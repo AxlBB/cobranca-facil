@@ -13,9 +13,35 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: HomeScreen(),
+
+      theme: ThemeData(
+        useMaterial3: true,
+
+        scaffoldBackgroundColor:
+            Colors.grey.shade200,
+
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          foregroundColor: Colors.black,
+          elevation: 0,
+          centerTitle: false,
+        ),
+
+        cardTheme: const CardThemeData(
+          elevation: 2,
+          color: Colors.white,
+        ),
+
+        inputDecorationTheme:
+            const InputDecorationTheme(
+          filled: true,
+          fillColor: Colors.white,
+        ),
+      ),
+
+      home: const HomeScreen(),
     );
   }
 }

@@ -120,7 +120,11 @@ class _HomeScreenState
     }
 
     return Scaffold(
+        
       appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.white,
+        foregroundColor: Colors.black,
         title: const Text(
           'Cobrança Fácil',
         ),
@@ -203,6 +207,67 @@ class _HomeScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 4,
+                    offset: Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 28,
+                    backgroundColor:
+                        Colors.green.shade100,
+                    child: Icon(
+                      Icons.chat,
+                      color:
+                          Colors.green.shade800,
+                      size: 30,
+                    ),
+                  ),
+
+                  const SizedBox(width: 16),
+
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment:
+                          CrossAxisAlignment.start,
+                      children: [
+
+                        const Text(
+                          'Cobrança Fácil',
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight:
+                                FontWeight.bold,
+                          ),
+                        ),
+
+                        const SizedBox(height: 4),
+
+                        Text(
+                          'Analista: $_analista',
+                          style: TextStyle(
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 16),
 
             Card(
               elevation: 2,
@@ -212,24 +277,7 @@ class _HomeScreenState
                   crossAxisAlignment:
                       CrossAxisAlignment.start,
                   children: [
-
-                    const Row(
-                      children: [
-                        Icon(Icons.person),
-                        SizedBox(width: 8),
-                        Text(
-                          'Dados do Contato',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight:
-                                FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 16),
-
+                    
                     TextField(
                       controller:
                           _telefoneController,
@@ -355,46 +403,63 @@ class _HomeScreenState
             const SizedBox(height: 24),
 
             const Row(
-              children: [
-                Icon(Icons.message),
-                SizedBox(width: 8),
-                Text(
-                  'Prévia da Mensagem',
-                  style: TextStyle(
-                    fontWeight:
-                        FontWeight.bold,
-                    fontSize: 16,
-                  ),
-                ),
-              ],
-            ),
+                      children: [
+                        Icon(
+                          Icons.chat_bubble_outline,
+                          color: Colors.green,
+                        ),
+                        SizedBox(width: 8),
+                        Text(
+                          'Prévia WhatsApp',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ],
+                    ),
 
-            const SizedBox(height: 12),
+                    const SizedBox(height: 12),
 
-            Container(
-              width: double.infinity,
-              padding:
-                  const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.blue.shade50,
-                border: Border.all(
-                  color:
-                      Colors.blue.shade100,
-                ),
-                borderRadius:
-                    BorderRadius.circular(
-                  12,
-                ),
-              ),
-              child: SelectableText(
-                _mensagemGerada,
-                style: const TextStyle(
-                  fontSize: 15,
-                  height: 1.5,
-                ),
-              ),
-            ),
+                    Container(
+                      width: double.infinity,
+                      alignment: Alignment.centerLeft,
+                      child: Container(
+                        constraints: const BoxConstraints(
+                          maxWidth: 320,
+                        ),
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFE7FFDB),
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(16),
+                            topRight: Radius.circular(16),
+                            bottomLeft: Radius.circular(16),
+                            bottomRight: Radius.circular(4),
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black12,
+                              blurRadius: 6,
+                              offset: Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: SelectableText(
+                          _mensagemGerada,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            height: 1.5,
+                          ),
+                        ),
+                      ),
+                    ),
 
+                    const SizedBox(height: 16),
+
+            
+
+            
             const SizedBox(height: 24),
 
             SizedBox(

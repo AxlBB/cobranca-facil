@@ -122,8 +122,10 @@ class _HistoryScreenState
     }
 
     return Scaffold(
+      backgroundColor:
+          const Color(0xFFF5F9FF),
       appBar: AppBar(
-        title: const Text(
+          title: const Text(
           'Histórico',
         ),
         actions: [

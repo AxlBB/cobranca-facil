@@ -71,7 +71,12 @@ class _SettingsScreenState
     }
 
     return Scaffold(
+      backgroundColor:
+          const Color(0xFFF5F9FF),
       appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.white,
+        foregroundColor: Colors.black,
         title: const Text(
           'Cobrança Fácil',
         ),
