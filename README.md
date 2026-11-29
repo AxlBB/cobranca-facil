@@ -1,17 +1,71 @@
-# cobranca_facil
+# Cobrança Fácil
 
-A new Flutter project.
+Aplicativo Flutter para geração de mensagens de cobrança via WhatsApp utilizando templates personalizáveis.
 
-## Getting Started
+## Funcionalidades
 
-This project is a starting point for a Flutter application.
+- Cadastro de templates
+- Edição de templates
+- Exclusão de templates
+- Variáveis dinâmicas:
+  - {ANALISTA}
+  - {NOME}
+  - {EMPRESA}
+- Geração automática de mensagens
+- Cópia da mensagem para a área de transferência
+- Abertura direta do WhatsApp
+- Histórico de contatos
+- Favoritos
+- Busca no histórico
+- Exportação de templates
+- Importação de templates
+- Backup em JSON
 
-A few resources to get you started if this is your first Flutter project:
+## Tecnologias
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter
+- Dart
+- SQLite (sqflite)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Estrutura do Projeto
+
+```text
+lib/
+├── database/
+├── models/
+├── repositories/
+├── screens/
+│   ├── about/
+│   ├── history/
+│   ├── home/
+│   ├── settings/
+│   └── templates/
+├── services/
+└── main.dart
+```
+
+## Instalação
+
+```bash
+git clone <repositorio>
+cd cobranca_facil
+flutter pub get
+flutter run
+```
+
+## Backup
+
+O aplicativo permite:
+
+- Exportar templates para JSON
+- Compartilhar arquivo de backup
+- Importar templates
+- Ignorar templates duplicados
+
+## Autor
+
+AxlBB
+
+## Licença
+
+Projeto para uso pessoal e estudos.
