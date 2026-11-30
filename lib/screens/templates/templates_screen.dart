@@ -92,10 +92,7 @@ class _TemplatesScreenState
               final resultado =
                   await FilePicker.platform
                       .pickFiles(
-                type: FileType.custom,
-                allowedExtensions: [
-                  'json'
-                ],
+                type: FileType.any,
               );
 
               if (resultado == null) {
@@ -109,6 +106,25 @@ class _TemplatesScreenState
                       .path;
 
               if (caminho == null) {
+                return;
+              }
+
+              if (!caminho
+                  .toLowerCase()
+                  .endsWith('.json')) {
+
+                if (!mounted) return;
+
+                ScaffoldMessenger.of(
+                        context)
+                    .showSnackBar(
+                  const SnackBar(
+                    content: Text(
+                      'Selecione um arquivo JSON válido',
+                    ),
+                  ),
+                );
+
                 return;
               }
 
