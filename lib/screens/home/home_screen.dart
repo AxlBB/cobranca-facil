@@ -42,6 +42,9 @@ class _HomeScreenState
 
   final _empresaController =
       TextEditingController();
+  
+  final _mensagemController =
+    TextEditingController();
 
       
 
@@ -73,12 +76,18 @@ class _HomeScreenState
       _analista =
           settings.nomeAnalista;
 
-      _templates = templates;
+      _templates = [
+        TemplateMessage(
+          id: -1,
+          nome: '✍️ Mensagem Livre',
+          conteudo: '',
+          criadoEm: DateTime.now(),
+        ),
+        ...templates,
+      ];
 
-      if (templates.isNotEmpty) {
-        _templateSelecionado =
-            templates.first;
-      }
+      _templateSelecionado =
+          _templates.first;
 
       _loading = false;
     });
@@ -104,6 +113,8 @@ class _HomeScreenState
 
     setState(() {
       _mensagemGerada = mensagem;
+      _mensagemController.text =
+          mensagem;
     });
   }
 
@@ -392,6 +403,15 @@ class _HomeScreenState
                               template;
                         });
 
+                        if (template?.id == -1) {
+
+                          setState(() {
+                            _mensagemGerada = '';
+                          });
+
+                          return;
+                        }
+
                         gerarMensagem();
                       },
                     ),
@@ -445,8 +465,16 @@ class _HomeScreenState
                             ),
                           ],
                         ),
-                        child: SelectableText(
-                          _mensagemGerada,
+                        child: TextField(
+                          controller:
+                              _mensagemController,
+                          maxLines: 10,
+                          decoration:
+                              const InputDecoration(
+                            border: InputBorder.none,
+                            hintText:
+                                'Digite sua mensagem...',
+                          ),
                           style: const TextStyle(
                             fontSize: 15,
                             height: 1.5,
@@ -475,7 +503,8 @@ class _HomeScreenState
 
                   await Clipboard.setData(
                     ClipboardData(
-                      text: _mensagemGerada,
+                      text:
+                          _mensagemController.text,
                     ),
                   );
 
@@ -564,7 +593,7 @@ class _HomeScreenState
                         _telefoneController
                             .text,
                     mensagem:
-                        _mensagemGerada,
+                        _mensagemController.text,
                   );
                 },
               ),
