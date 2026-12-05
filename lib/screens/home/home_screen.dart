@@ -469,11 +469,16 @@ class _HomeScreenState
                           controller:
                               _mensagemController,
                           maxLines: 10,
-                          decoration:
-                              const InputDecoration(
+                          decoration: const InputDecoration(
+                            filled: false,
+                            fillColor: Colors.transparent,
                             border: InputBorder.none,
-                            hintText:
-                                'Digite sua mensagem...',
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            disabledBorder: InputBorder.none,
+                            errorBorder: InputBorder.none,
+                            focusedErrorBorder: InputBorder.none,
+                            hintText: 'Digite sua mensagem...',
                           ),
                           style: const TextStyle(
                             fontSize: 15,
