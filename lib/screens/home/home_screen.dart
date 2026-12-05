@@ -88,6 +88,8 @@ class _HomeScreenState
 
       _templateSelecionado =
           _templates.first;
+      
+      _mensagemController.clear();
 
       _loading = false;
     });
@@ -98,6 +100,10 @@ class _HomeScreenState
   void gerarMensagem() {
 
     if (_templateSelecionado == null) {
+      return;
+    }
+
+    if (_templateSelecionado!.id == -1) {
       return;
     }
 
@@ -404,11 +410,7 @@ class _HomeScreenState
                         });
 
                         if (template?.id == -1) {
-
-                          setState(() {
-                            _mensagemGerada = '';
-                          });
-
+                          _mensagemController.clear();
                           return;
                         }
 
