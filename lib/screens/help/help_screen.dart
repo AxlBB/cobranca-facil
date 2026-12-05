@@ -229,6 +229,97 @@ class HelpScreen extends StatelessWidget {
                     Row(
                       children: [
                         Icon(
+                          Icons.description,
+                          color: Colors.green.shade700,
+                        ),
+                        const SizedBox(width: 8),
+                        const Text(
+                          'Exemplo de Template',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight:
+                                FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    const Text(
+                      'Template:',
+                      style: TextStyle(
+                        fontWeight:
+                            FontWeight.bold,
+                      ),
+                    ),
+
+                    SizedBox(height: 8),
+
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Color(0xFFF5F5F5),
+                        borderRadius:
+                            BorderRadius.circular(
+                          8,
+                        ),
+                      ),
+                      child: const Text(
+                        'Olá {NOME},\n\n'
+                        'Meu nome é {USUARIO}.\n\n'
+                        'Gostaria de falar sobre a empresa {EMPRESA}.',
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    const Text(
+                      'Resultado:',
+                      style: TextStyle(
+                        fontWeight:
+                            FontWeight.bold,
+                      ),
+                    ),
+
+                    SizedBox(height: 8),
+
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Color(0xFFE7FFDB),
+                        borderRadius:
+                            BorderRadius.circular(
+                          8,
+                        ),
+                      ),
+                      child: const Text(
+                        'Olá João,\n\n'
+                        'Meu nome é José.\n\n'
+                        'Gostaria de falar sobre a empresa ABC LTDA.',
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            
+            const SizedBox(height: 16),
+
+            Card(
+              elevation: 3,
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment:
+                      CrossAxisAlignment.start,
+                  children: [
+
+                    Row(
+                      children: [
+                        Icon(
                           Icons.backup,
                           color: Colors.purple,
                         ),

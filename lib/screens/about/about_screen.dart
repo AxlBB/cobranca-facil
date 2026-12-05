@@ -55,7 +55,7 @@ class AboutScreen extends StatelessWidget {
                           SizedBox(height: 4),
 
                           Text(
-                            'Versão 1.0.0',
+                            'Versão 1.1.0',
                             style: TextStyle(
                               color: Colors.grey,
                             ),
