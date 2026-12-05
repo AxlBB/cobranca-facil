@@ -1,6 +1,6 @@
 # Conversa Fácil
 
-Aplicativo Flutter para geração de mensagens de cobrança via WhatsApp utilizando templates personalizáveis.
+Gerador de mensagens para WhatsApp com templates personalizados, mensagem livre e histórico de contatos.
 
 ## Funcionalidades
 
