@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../models/app_settings.dart';
 import '../../repositories/settings_repository.dart';
 import '../about/about_screen.dart';
+import '../help/help_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -110,7 +111,7 @@ class _SettingsScreenState
                         const SizedBox(width: 12),
 
                         const Text(
-                          'Dados do Analista',
+                          'Dados do Usuário',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
@@ -129,9 +130,9 @@ class _SettingsScreenState
                       decoration:
                           const InputDecoration(
                         labelText:
-                            'Nome do Analista',
+                            'Nome do Usuário',
                         hintText:
-                            'Digite seu nome',
+                            'Informe seu nome',
                         border:
                             OutlineInputBorder(),
                       ),
@@ -200,6 +201,43 @@ class _SettingsScreenState
                     MaterialPageRoute(
                       builder: (_) =>
                           const AboutScreen(),
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(
+  height: 16,
+            ),
+
+            Card(
+              elevation: 3,
+              child: ListTile(
+                leading: CircleAvatar(
+                  backgroundColor:
+                      Colors.orange.shade100,
+                  child: Icon(
+                    Icons.help_outline,
+                    color:
+                        Colors.orange.shade800,
+                  ),
+                ),
+                title: const Text(
+                  'Ajuda',
+                ),
+                subtitle: const Text(
+                  'Como utilizar o aplicativo',
+                ),
+                trailing: const Icon(
+                  Icons.chevron_right,
+                ),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return  HelpScreen();
+                      },
                     ),
                   );
                 },

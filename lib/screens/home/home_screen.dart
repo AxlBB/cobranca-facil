@@ -143,7 +143,7 @@ class _HomeScreenState
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         title: const Text(
-          'Cobrança Fácil',
+          'Conversa Fácil',
         ),
         actions: [
 
@@ -261,7 +261,7 @@ class _HomeScreenState
                       children: [
 
                         const Text(
-                          'Cobrança Fácil',
+                          'Conversa Fácil',
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight:
@@ -272,7 +272,7 @@ class _HomeScreenState
                         const SizedBox(height: 4),
 
                         Text(
-                          'Analista: $_analista',
+                          'Usuário: $_analista',
                           style: TextStyle(
                             color: Colors.grey,
                           ),

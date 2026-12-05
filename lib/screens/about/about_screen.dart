@@ -44,7 +44,7 @@ class AboutScreen extends StatelessWidget {
                         children: [
 
                           Text(
-                            'Cobrança Fácil',
+                            'Conversa Fácil',
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight:
@@ -100,7 +100,7 @@ class AboutScreen extends StatelessWidget {
                     const SizedBox(height: 16),
 
                     const Text(
-                      'O Cobrança Fácil foi desenvolvido para auxiliar na geração de mensagens de cobrança via WhatsApp, utilizando templates personalizáveis, histórico de contatos e recursos de produtividade.',
+                      'O Conversa Fácil foi desenvolvido para auxiliar na geração de mensagens de cobrança via WhatsApp, utilizando templates personalizáveis, histórico de contatos e recursos de produtividade.',
                       style: TextStyle(
                         height: 1.5,
                       ),
@@ -158,7 +158,7 @@ class AboutScreen extends StatelessWidget {
             const SizedBox(height: 32),
 
             Text(
-              'Obrigado por utilizar o Cobrança Fácil',
+              'Obrigado por utilizar o Conversa Fácil',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color:
