@@ -147,6 +147,30 @@ class HelpScreen extends StatelessWidget {
                     const Text(
                       'Empresa do contato.',
                     ),
+                    const SizedBox(height: 16),
+
+                    const Divider(),
+
+                    const SizedBox(height: 16),
+
+                    const Text(
+                      'Compatibilidade',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    const Text(
+                      'Os novos templates devem utilizar a variável {USUARIO}.',
+                    ),
+
+                    const SizedBox(height: 4),
+
+                    const Text(
+                      'A variável {ANALISTA} continua funcionando para manter compatibilidade com versões anteriores do aplicativo.',
+                    ),
                   ],
                 ),
               ),

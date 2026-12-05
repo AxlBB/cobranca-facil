@@ -13,6 +13,11 @@ class TemplateService {
     );
 
     resultado = resultado.replaceAll(
+      '{USUARIO}',
+      analista?.trim() ?? '',
+    );
+
+    resultado = resultado.replaceAll(
       '{NOME}',
       nome?.trim() ?? '',
     );
