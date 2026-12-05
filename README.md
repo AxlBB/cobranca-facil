@@ -1,6 +1,6 @@
 # Conversa Fácil
 
-Gerador de mensagens para WhatsApp com templates personalizados, mensagem livre e histórico de contatos.
+Aplicativo para criação e envio de mensagens personalizadas pelo WhatsApp, utilizando templates, mensagem livre, histórico de contatos e recursos de produtividade.
 
 ## Funcionalidades
 
@@ -8,10 +8,13 @@ Gerador de mensagens para WhatsApp com templates personalizados, mensagem livre 
 - Edição de templates
 - Exclusão de templates
 - Variáveis dinâmicas:
-  - {ANALISTA}
+  - {USUARIO}
   - {NOME}
   - {EMPRESA}
+- Compatibilidade com {ANALISTA}
 - Geração automática de mensagens
+- Mensagem Livre
+- Edição da mensagem antes do envio
 - Cópia da mensagem para a área de transferência
 - Abertura direta do WhatsApp
 - Histórico de contatos
@@ -20,6 +23,7 @@ Gerador de mensagens para WhatsApp com templates personalizados, mensagem livre 
 - Exportação de templates
 - Importação de templates
 - Backup em JSON
+- Tela de Ajuda integrada
 
 ## Tecnologias
 
@@ -48,7 +52,7 @@ lib/
 
 ```bash
 git clone <repositorio>
-cd cobranca_facil
+cd conversa_facil
 flutter pub get
 flutter run
 ```
@@ -61,6 +65,26 @@ O aplicativo permite:
 - Compartilhar arquivo de backup
 - Importar templates
 - Ignorar templates duplicados
+
+## Versões
+
+### 1.1.0
+
+- Conversa Fácil (novo nome)
+- Mensagem Livre
+- Tela de Ajuda
+- Variável {USUARIO}
+- Compatibilidade com {ANALISTA}
+- Melhorias visuais
+
+### 1.0.0
+
+- Primeira versão estável
+- Templates
+- Histórico
+- Favoritos
+- Backup
+
 
 ## Autor
 
