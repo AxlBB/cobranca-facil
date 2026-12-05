@@ -1,4 +1,4 @@
-# Cobrança Fácil
+# Conversa Fácil
 
 Aplicativo Flutter para geração de mensagens de cobrança via WhatsApp utilizando templates personalizáveis.
 
